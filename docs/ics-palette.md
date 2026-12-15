@@ -1,6 +1,6 @@
 # Poweramp ICS Skins 旧皮肤色板与视觉映射
 
-旧 Poweramp v2 时代的 Holo ICS 深色皮肤（`com.thinker.poweramp.v3.skins.ics` 前身）保留了 5 个 APK 作为配色与视觉参考，全部位于 `reference/apks`。
+旧 Poweramp v2 时代的 Holo ICS 深色皮肤（`com.thinker.poweramp.v3.skins.ics` 前身）保留了 5 个 APK 作为配色与视觉参考，已归档到 `reference/apks/`。
 
 ## 1. 旧皮肤 APK 清单
 
@@ -93,19 +93,19 @@
 ## 7. 复现提取
 
 ```bash
-python3 scripts/extract_palette.py --apk-dir reference/apks
+python3 scripts/extract_palette.py
 ```
 
 脚本使用 `argparse` 提供以下用法：
-- 位置参数 `apks`：显式 APK 路径或 glob（由脚本展开）；不传时按 `--apk-dir` → 环境变量 `POWERAMP_SKIN_APK_DIR` → 当前目录 → `reference/apks`（fallback）顺序查找 `PowerampSkin-ICS-*.apk`。
-- `--apk-dir DIR`：指定旧皮肤 APK 目录；不再硬编码 `reference/apks` 为唯一来源，它仅作为最后的 fallback。
+- 位置参数 `apks`：显式 APK 路径或 glob（由脚本展开）；不传时按 `--apk-dir` → 环境变量 `POWERAMP_SKIN_APK_DIR` → 仓库 `reference/apks/` → 当前目录顺序查找 `PowerampSkin-ICS-*.apk`。
+- `--apk-dir DIR`：指定旧皮肤 APK 目录。
 - `--aapt2 PATH`：显式指定 `aapt2`；查找顺序为 `--aapt2` → 环境变量 `AAPT2` → `PATH` 中的 `aapt2` → `ANDROID_HOME` / `ANDROID_SDK_ROOT` / `~/Library/Android/sdk` / `~/Android/Sdk` 下的 `build-tools/*/aapt2`。多个 SDK 版本按目录版本号做数值排序（例如 `36.0.0` 优先于 `9.0.0`），不再硬编码 `36.0.0` 路径。
 - `--all-versions`：处理同一包名的所有 APK；默认按 `aapt2 dump badging` 读取包名与 `versionCode`，同一包名只保留 `versionCode` 最高者，跳过较低或重复版本并在 stderr 打印说明。
 
 示例（显式传入 APK 与 aapt2）：
 
 ```bash
-python3 scripts/extract_palette.py --aapt2 ~/Library/Android/sdk/build-tools/36.0.0/aapt2 reference/apks/PowerampSkin-ICS-*.apk
+python3 scripts/extract_palette.py --aapt2 ~/Library/Android/sdk/build-tools/36.0.0/aapt2 'reference/apks/PowerampSkin-ICS-*.apk'
 ```
 
-脚本仅依赖 Python 3 标准库与可执行的 `aapt2`（Android SDK build-tools）。它通过 `aapt2` 读取旧 APK 的 `color/*` 默认配置内联颜色并汇总各皮肤 `matte_text_color_2` Accent；旧 APK 不随仓库分发，需自备并通过路径、`--apk-dir` 或 `POWERAMP_SKIN_APK_DIR` 提供。早期 Green/Orange/White 1.0 仅含 7 个 color 资源，Blue/Purple 新版含 11 个（其中 5 个为 XML 选择器，不在内联颜色输出中）。
+脚本仅依赖 Python 3 标准库与可执行的 `aapt2`（Android SDK build-tools）。它通过 `aapt2` 读取旧 APK 的 `color/*` 默认配置内联颜色并汇总各皮肤 `matte_text_color_2` Accent；旧皮肤 APK 已随仓库放在 `reference/apks/`，也可通过路径、`--apk-dir` 或 `POWERAMP_SKIN_APK_DIR` 指定其他位置。早期 Green/Orange/White 1.0 仅含 7 个 color 资源，Blue/Purple 新版含 11 个（其中 5 个为 XML 选择器，不在内联颜色输出中）。

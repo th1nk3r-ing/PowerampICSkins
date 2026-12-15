@@ -9,7 +9,9 @@ import subprocess
 import sys
 
 APK_PATTERN = "PowerampSkin-ICS-*.apk"
-FALLBACK_APK_DIR = "reference/apks"
+REPO_APK_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference", "apks"
+)
 
 RES_RE = re.compile(r"^\s*resource 0x[0-9a-fA-F]+ color/(\S+)(?:\s+PUBLIC)?\s*$")
 VAL_RE = re.compile(r"^\s*\(\)\s+#([0-9a-fA-F]+)\s*$")
@@ -164,8 +166,8 @@ def find_default_apks(apk_dir):
             search = [(os.path.expanduser(env_dir), "POWERAMP_SKIN_APK_DIR")]
         else:
             search = [
+                (REPO_APK_DIR, "repository reference/apks"),
                 (os.getcwd(), "current directory"),
-                (FALLBACK_APK_DIR, "fallback"),
             ]
 
     searched = []
@@ -232,7 +234,7 @@ def main():
     parser.add_argument(
         "--apk-dir",
         help="directory to search for PowerampSkin-ICS-*.apk when no APKs are given "
-        "(overrides POWERAMP_SKIN_APK_DIR; falls back to current dir and reference/apks)",
+        "(overrides POWERAMP_SKIN_APK_DIR; falls back to reference/apks and current dir)",
     )
     parser.add_argument(
         "--aapt2",

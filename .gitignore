@@ -5,3 +5,10 @@ local.properties
 .idea/
 .DS_Store
 __pycache__/
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+*.p12
+*.pfx

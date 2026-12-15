@@ -1,6 +1,6 @@
 # 现存问题清单
 
-基于真机实测（Poweramp build-1039-bundle-play，旧版 Android）与后续代码静态复核汇总。每条给出复核结论与当前状态。
+基于真机实测（Poweramp build-1039-bundle-play）与后续代码静态复核汇总。每条给出复核结论与当前状态。
 
 ## 一、真机实测阻塞问题
 
@@ -13,9 +13,9 @@
 
 ### 2. 设置 → 皮肤 → 第三方皮肤显示“没有找到第三方皮肤”
 - **当前状态：旧设备曾复现，当前 Android 15 新设备已能正常显示；是否彻底修复需旧设备/真机复测确认**。
-- 旧 旧版 Android 设备：已用 uiautomator 抓取确认页面文案为“没有找到第三方皮肤”，列表为空。
-- 当前离线新设备（Android 15 设备 / Poweramp `build-1039-bundle-play`）：安装本次构建 APK 后，第三方皮肤列表已正常显示 ICS Blue / Purple / Green 等 5 个条目及独立描述；“🚫 Unverified skin” 标记与 48h 说明仍存在。
-- 通过 `SkinInfoActivity` 按钮直接启动 Poweramp 时日志显示 `SkinnableThemeManager: Loading skin=/data/app/.../com.thinker.poweramp.v3.skins.ics/base.apk`，皮肤资源本身可加载。
+- 旧版 Android 设备：已用 uiautomator 抓取确认页面文案为“没有找到第三方皮肤”，列表为空。
+- 当前 Android 15 设备（Poweramp `build-1039-bundle-play`）：安装本次构建 APK 后，第三方皮肤列表已正常显示 ICS Blue / Purple / Green 等 5 个条目及独立描述；“🚫 Unverified skin” 标记与 48h 说明仍存在。
+- 通过 `SkinInfoActivity` 按钮直接启动 Poweramp 时日志显示 `SkinnableThemeManager: Loading skin=.../com.thinker.poweramp.v3.skins.ics/base.apk`，皮肤资源本身可加载。
 - Poweramp 1039 皮肤扫描逻辑（反编译确认）：遍历 `PackageManager.getInstalledApplications(GET_META_DATA)`，读取 `com.maxmpz.PowerampSkins` meta-data，再用 resource id 解析 `res/xml/skins.xml`。旧设备扫描时无 `SkinDiscovery` 日志。
 - **复核结论**：静态复核未找到配置阻断差异（`<queries>`、`SKIN_MAIN` intent-filter、meta-data、`--package-id 0x80`、`skins.xml` 结构均存在）。旧设备列表为空可能与此前缺少 `more_buttons` / 解析异常或设备差异有关；`?icsAccent` / 资源解析不是已证根因。
 - **待确认/验证步骤**：
@@ -31,6 +31,7 @@
 当前仍以“换色 + 纯黑底 + 方角”为主，尚未真正还原旧 ICS/Holo 视觉：
 
 - 工程当前仍无旧 drawable 资源；旧 v2 资源与 v3 不直接兼容，不建议整包搬入。
+- 已解压/可复用素材：`xxxhdpi` 目前仅应用图标 `app_icon`；Blue 皮肤素材已临时解压 274 个文件；Purple 仍未解压，Green/Orange/White 仅保留 APK。
 - v3 新增 UI 元素适配现状：
   - 圆角规格 `corners_*` 已统一设为 `0dp`（方角）；
   - 已删除自定义 `ics_navbar_icons.xml`，改为继承官方 selector；
@@ -74,33 +75,36 @@
 3. 准备 release 签名 keystore，计算证书 SHA-256，向 Poweramp 提交包名 + 证书 allowlist。
 4. 素材深度还原：按 v3 新元素提取兼容旧素材并补 drawable/styles（圆角、按钮、波形、导航、EQ、列表、弹窗等），逐页面真机截图调整。
 
-## 六、环境与临时文件上下文
+## 六、环境与参考文件
 
 ### 仓库与构建
-- 仓库路径：`PowerampICSkins`
-- 基线提交：`427cec3 feat(skin): 新建 Poweramp v3 ICS 皮肤工程`；上述修复目前在工作区未提交
 - 构建命令：
   ```bash
-  export JAVA_HOME="/path/to/jdk17"
+  export JAVA_HOME=/path/to/jdk17
   ./gradlew app:assembleDebug
   ```
-- 产物：`app/build/outputs/apk/debug/app-debug.apk`（debug 签名，与历史真机已安装版本不再一致）
+- 产物：`app/build/outputs/apk/debug/app-debug.apk`（debug 签名）
 - 包名：`com.thinker.poweramp.v3.skins.ics`
-- Android SDK：`$ANDROID_HOME`（platforms 36 已装；aapt2 位于 `build-tools/36.0.0/`）
 - 官方 Poweramp 资源包：`reference/Poweramp-build-1039-resources.zip`（仓库内）
 - 稳定资源 ID：`app/stable-ids.txt`（57 行，已生成）
 
+### 参考 APK（仓库内 `reference/apks/`）
 - 已规范化命名的 5 个旧皮肤 APK：
+  - `reference/apks/PowerampSkin-ICS-Blue-1.4.5.apk`
+  - `reference/apks/PowerampSkin-ICS-Purple-1.3.1.apk`
+  - `reference/apks/PowerampSkin-ICS-Green-1.0.apk`
+  - `reference/apks/PowerampSkin-ICS-Orange-1.0.apk`
+  - `reference/apks/PowerampSkin-ICS-White-1.0.apk`
+- APKMirror bundle 分片（用于 `adb install-multiple`）：`reference/apks/poweramp_bundle/base.apk`、`split_config.arm64_v8a.apk`、`split_config.armeabi_v7a.apk`
+- Poweramp 主 APK：`reference/apks/poweramp_base.apk`
   - 大小 19,432,203 字节（19 MB）
   - SHA-256：`93f1fc8a1ee6d736456dec96ca5ebee6cc85dea32e438d0e4a6f4f8482032525`
   - 版本：`build-1039-bundle-play`（versionCode 1039009，minSdk 21，targetSdk 36）
-  - 皮肤扫描相关：`com/maxmpz/audioplayer/preference/ThirdPartySkinsPreferenceCategory.java`、`BaseSkinsPreferenceCategory.java`、`p000/r0.java`（`k()`、`m2370()`、`C()`）、`com/maxmpz/audioplayer/plugin/SkinInfo.java`
 
-### 真机信息（实测时）
-- 设备信息已省略
-- 真机现象（历史实测，旧版 Android 旧设备）：
-  - 打开皮肤 App 点 `ICS Blue` 启动 Poweramp 可加载皮肤（logcat：`SkinnableThemeManager: Loading skin=.../base.apk`，`BaseStartupActivity: setting theme_pak=... id=0x80050001`）
+### 真机信息（实测结论）
+- 旧版 Android 设备（Poweramp `build-1039-bundle-play`）：
+  - 打开皮肤 App 点 `ICS Blue` 启动 Poweramp 可加载皮肤（logcat：`SkinnableThemeManager: Loading skin=.../base.apk`）
   - 主播放页上一首/下一首按钮消失（已针对 `more_buttons` 修复，待真机复验）
   - Poweramp 设置 → 皮肤 → 第三方皮肤页面显示“没有找到第三方皮肤”（uiautomator 文本确认）
-  - Poweramp 的 `<queries>` 包含 `com.maxmpz.audioplayer.SKIN_MAIN`、`SKIN_VERIFICATION`、`MAIN`、`API_COMMAND` 等；shell `cmd package query-activities -a com.maxmpz.audioplayer.SKIN_MAIN` 能查到我们的 `SkinInfoActivity`
-- 当前离线新设备（Android 15 设备，Poweramp `build-1039-bundle-play`）：安装本次构建 APK 后第三方皮肤列表正常显示 5 个条目及独立描述（仍有 unverified 标记与 48h 说明）。
+- 当前 Android 15 设备（Poweramp `build-1039-bundle-play`）：安装本次构建 APK 后第三方皮肤列表正常显示 5 个条目及独立描述（仍有 unverified 标记与 48h 说明）。
+- 皮肤扫描相关反编译定位：`com/maxmpz/audioplayer/preference/ThirdPartySkinsPreferenceCategory.java`、`BaseSkinsPreferenceCategory.java`、`p000/r0.java`（`k()`、`m2370()`、`C()`）、`com/maxmpz/audioplayer/plugin/SkinInfo.java`。
