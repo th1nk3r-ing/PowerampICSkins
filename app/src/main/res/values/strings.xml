@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="app_name">ICS Skins for Poweramp</string>
+	<string name="skin_author">thinker</string>
+	<string name="skin_description">ICS dark skin for Poweramp</string>
+	<string name="skin_ics_blue">ICS Blue</string>
+	<string name="skin_ics_purple">ICS Purple</string>
+	<string name="skin_ics_green">ICS Green</string>
+	<string name="skin_ics_orange">ICS Orange</string>
+	<string name="skin_ics_white">ICS White</string>
+</resources>

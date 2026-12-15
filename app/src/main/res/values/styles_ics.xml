@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<attr name="icsAccent" format="color"/>
+	<attr name="icsAccentPressed" format="color"/>
+	<attr name="icsAccentRipple" format="color"/>
+
+	<style name="ICS_Base" parent="com.maxmpz.audioplayer:style/ActivityTheme_Black">
+		<!-- Default accent (overridden by each skin theme) -->
+		<item name="icsAccent">@color/ics_accent_blue</item>
+		<item name="icsAccentPressed">@color/ics_accent_blue_pressed</item>
+		<item name="icsAccentRipple">@color/ics_accent_blue_ripple</item>
+
+		<!-- Flat black player background instead of blurred album art -->
+		<item name="com.maxmpz.audioplayer:TopMilk">@style/ICS_TopMilk</item>
+		<item name="com.maxmpz.audioplayer:aaEffectList">@style/ICS_MilkEffectList</item>
+		<item name="com.maxmpz.audioplayer:aaEffectReadable">@style/ICS_MilkEffectLyrics</item>
+
+		<!-- Text palette -->
+		<item name="android:textColorPrimary">@color/ics_text_primary</item>
+		<item name="android:textColorSecondary">@color/ics_text_secondary</item>
+		<item name="android:textColorTertiary">@color/ics_text_tertiary</item>
+		<item name="android:textColorPrimaryInverse">@color/ics_text_primary</item>
+
+		<!-- Accent-driven controls -->
+		<item name="com.maxmpz.audioplayer:colorPrimary">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorAccent">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorControlNormal">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorControlActivated">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorControlHighlight">?icsAccentRipple</item>
+
+		<!-- Backgrounds / surfaces -->
+		<item name="com.maxmpz.audioplayer:colorAABgColor">@color/ics_black</item>
+		<item name="com.maxmpz.audioplayer:colorBgPrimary">@color/ics_black</item>
+		<item name="com.maxmpz.audioplayer:colorBgPrimaryAlpha">#CC000000</item>
+		<item name="com.maxmpz.audioplayer:colorBgPlayerButton">#CC000000</item>
+		<item name="com.maxmpz.audioplayer:colorBgLessAlpha">#CC111111</item>
+		<item name="com.maxmpz.audioplayer:colorBgPrimaryStrictAlpha">#CC000000</item>
+		<item name="com.maxmpz.audioplayer:colorInverse">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorBgInverse">@color/ics_black</item>
+		<item name="com.maxmpz.audioplayer:colorBgInverseChecked">@color/ics_surface_checked</item>
+		<item name="com.maxmpz.audioplayer:colorBgLight">@color/ics_surface_light</item>
+		<item name="com.maxmpz.audioplayer:colorBgCheckedLight">@color/ics_surface_checked</item>
+		<item name="com.maxmpz.audioplayer:colorBgNavbar">@color/ics_surface</item>
+		<item name="com.maxmpz.audioplayer:colorBgTransparentNavbar">#CC0F0F0F</item>
+		<item name="com.maxmpz.audioplayer:colorDraggedBg">@color/ics_surface</item>
+		<item name="com.maxmpz.audioplayer:colorItemPlayingMark">?icsAccentRipple</item>
+		<item name="com.maxmpz.audioplayer:colorStroke">@color/ics_stroke</item>
+		<item name="com.maxmpz.audioplayer:colorBgHelp">@color/ics_surface_light</item>
+		<item name="com.maxmpz.audioplayer:colorBgHelpEnd">@color/ics_surface</item>
+		<item name="com.maxmpz.audioplayer:colorStrokeHelp">@color/ics_text_tertiary</item>
+		<item name="com.maxmpz.audioplayer:colorLessContrast">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorLessContrastRipple">?icsAccentRipple</item>
+		<item name="com.maxmpz.audioplayer:colorSeparator">@color/ics_separator</item>
+		<item name="com.maxmpz.audioplayer:colorSeparatorLight">@color/ics_separator</item>
+		<item name="com.maxmpz.audioplayer:colorPlaceholder">@color/ics_separator</item>
+		<item name="com.maxmpz.audioplayer:colorShade">#CC000000</item>
+		<item name="com.maxmpz.audioplayer:colorTextBgAlpha">#CC000000</item>
+		<item name="com.maxmpz.audioplayer:colorBgPositive">@color/ics_stroke</item>
+		<item name="com.maxmpz.audioplayer:colorTextDisabled">@color/ics_text_disabled</item>
+		<item name="com.maxmpz.audioplayer:colorTextDisabledSecondary">@color/ics_stroke</item>
+		<item name="com.maxmpz.audioplayer:colorTrackMeta">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorTrackNum">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorMetaInfo">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorAltTitle">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorAltMenu">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorRating">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorOnAABg">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorOnAABgLessContrast">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorBgSeekbarLine">@color/ics_separator</item>
+
+		<!-- Icons -->
+		<item name="com.maxmpz.audioplayer:colorIconPrimary">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorIconPrimaryForced">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorIconLessContrast">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorIconInverse">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorIconInverseForced">@color/ics_text_primary</item>
+		<item name="com.maxmpz.audioplayer:colorIconDisabled">@color/ics_text_disabled</item>
+		<item name="com.maxmpz.audioplayer:colorIconCC">@color/ics_text_primary</item>
+
+		<!-- Navbar -->
+		<item name="com.maxmpz.audioplayer:colorNavbarIcons">@color/ics_navbar_icons</item>
+		<item name="com.maxmpz.audioplayer:colorNavbarIconsLessContrast">@color/ics_text_secondary</item>
+
+		<!-- Seekbar / waveseek / playback buttons -->
+		<item name="com.maxmpz.audioplayer:colorSeekbarBg">@color/ics_separator</item>
+		<item name="com.maxmpz.audioplayer:colorSeekbarProgress">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorSeekbarThumb">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorWaveseekTint">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorPlayButtonsTint">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorPlayButtonsBg">@color/ics_black</item>
+		<item name="com.maxmpz.audioplayer:colorPlayButtonsStroke">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorPlaybackRipple">?icsAccentRipple</item>
+
+		<!-- Equalizer / FRS -->
+		<item name="com.maxmpz.audioplayer:colorFrs">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorFrsTone">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorFrsToneFill">?icsAccentRipple</item>
+		<item name="com.maxmpz.audioplayer:colorFrsToneAlpha">@null</item>
+		<item name="com.maxmpz.audioplayer:colorFrsToneFillAlpha">@null</item>
+		<item name="com.maxmpz.audioplayer:colorFrsBackline">@color/ics_text_tertiary</item>
+		<item name="com.maxmpz.audioplayer:colorFrsSelectionBg">?icsAccentRipple</item>
+		<item name="com.maxmpz.audioplayer:colorFrsSelectionBgPressed">?icsAccentPressed</item>
+		<item name="com.maxmpz.audioplayer:colorFrsSelectionBgRipple">?icsAccentRipple</item>
+		<item name="com.maxmpz.audioplayer:colorFrsSelectionTint">@null</item>
+		<item name="com.maxmpz.audioplayer:colorEqKnobsLines1">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorEqKnobsLines2">@color/ics_separator</item>
+
+		<!-- Knobs -->
+		<item name="com.maxmpz.audioplayer:colorKnob">@color/ics_stroke</item>
+		<item name="com.maxmpz.audioplayer:colorKnobBg">@color/ics_surface_light</item>
+		<item name="com.maxmpz.audioplayer:colorKnobPressed">?icsAccentPressed</item>
+		<item name="com.maxmpz.audioplayer:colorKnobDisabled">#FF333333</item>
+		<item name="com.maxmpz.audioplayer:colorKnobIndicator">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorKnobIndicatorPressed">?icsAccentPressed</item>
+		<item name="com.maxmpz.audioplayer:colorKnobIndicatorDisabled">#FF333333</item>
+		<item name="com.maxmpz.audioplayer:colorKnobRipple">?icsAccentRipple</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHole">@color/ics_stroke</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHolePressed">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHoleDisabled">#FF333333</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHiliteStart">?icsAccentRipple</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHiliteEnd">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHiliteStartPressed">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHiliteEndPressed">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHiliteStartDisabled">#00000000</item>
+		<item name="com.maxmpz.audioplayer:colorKnobHiliteEndDisabled">#00000000</item>
+		<item name="com.maxmpz.audioplayer:colorLimiterActive">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorLimiterActiveBg">@color/ics_surface_checked</item>
+		<item name="com.maxmpz.audioplayer:colorPreampBg">@color/ics_surface_light</item>
+
+		<!-- Fast scroller / AZ popup -->
+		<item name="com.maxmpz.audioplayer:colorFastScroller">@color/ics_text_secondary</item>
+		<item name="com.maxmpz.audioplayer:colorFastScrollerPressed">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorFastScrollerTrack">#00000000</item>
+		<item name="com.maxmpz.audioplayer:colorScrollPopupBg">@color/ics_surface_light</item>
+		<item name="com.maxmpz.audioplayer:colorAZBg">@color/ics_surface_light</item>
+		<item name="com.maxmpz.audioplayer:colorAZPressed">?icsAccent</item>
+		<item name="com.maxmpz.audioplayer:colorAZSeparator">@color/ics_separator</item>
+	</style>
+
+	<!-- Flat black background for Milk / album art surface -->
+	<style name="ICS_TopMilk" parent="com.maxmpz.audioplayer:TopMilk">
+		<item name="com.maxmpz.audioplayer:bgColor">@color/ics_black</item>
+		<item name="com.maxmpz.audioplayer:aaBgColor">?com.maxmpz.audioplayer:colorAABgColor</item>
+		<item name="com.maxmpz.audioplayer:aaBlurIntensityMult">0</item>
+		<item name="com.maxmpz.audioplayer:aaBlurSaturationMult">1</item>
+		<item name="com.maxmpz.audioplayer:aaBlurLighten">0</item>
+		<item name="com.maxmpz.audioplayer:aaBlurDarken">0</item>
+	</style>
+
+	<style name="ICS_MilkEffectList" parent="com.maxmpz.audioplayer:ActivityTheme_Black_MilkViewEffect_List">
+		<item name="com.maxmpz.audioplayer:aaBlurIntensity">0</item>
+		<item name="com.maxmpz.audioplayer:aaBlurSaturation">1</item>
+		<item name="com.maxmpz.audioplayer:aaBlurPinLight">-1</item>
+		<item name="com.maxmpz.audioplayer:aaBlurLighten">0</item>
+		<item name="com.maxmpz.audioplayer:aaBlurDarken">0</item>
+	</style>
+
+	<style name="ICS_MilkEffectLyrics" parent="com.maxmpz.audioplayer:ActivityTheme_Black_MilkViewEffect_Lyrics">
+		<item name="com.maxmpz.audioplayer:aaBlurIntensity">0</item>
+		<item name="com.maxmpz.audioplayer:aaBlurSaturation">1</item>
+		<item name="com.maxmpz.audioplayer:aaBlurPinLight">-1</item>
+		<item name="com.maxmpz.audioplayer:aaBlurLighten">0</item>
+		<item name="com.maxmpz.audioplayer:aaBlurDarken">0</item>
+	</style>
+
+	<style name="ICS_Blue" parent="ICS_Base">
+		<item name="icsAccent">@color/ics_accent_blue</item>
+		<item name="icsAccentPressed">@color/ics_accent_blue_pressed</item>
+		<item name="icsAccentRipple">@color/ics_accent_blue_ripple</item>
+	</style>
+
+	<style name="ICS_Purple" parent="ICS_Base">
+		<item name="icsAccent">@color/ics_accent_purple</item>
+		<item name="icsAccentPressed">@color/ics_accent_purple_pressed</item>
+		<item name="icsAccentRipple">@color/ics_accent_purple_ripple</item>
+	</style>
+
+	<style name="ICS_Green" parent="ICS_Base">
+		<item name="icsAccent">@color/ics_accent_green</item>
+		<item name="icsAccentPressed">@color/ics_accent_green_pressed</item>
+		<item name="icsAccentRipple">@color/ics_accent_green_ripple</item>
+	</style>
+
+	<style name="ICS_Orange" parent="ICS_Base">
+		<item name="icsAccent">@color/ics_accent_orange</item>
+		<item name="icsAccentPressed">@color/ics_accent_orange_pressed</item>
+		<item name="icsAccentRipple">@color/ics_accent_orange_ripple</item>
+	</style>
+
+	<style name="ICS_White" parent="ICS_Base">
+		<item name="icsAccent">@color/ics_accent_white</item>
+		<item name="icsAccentPressed">@color/ics_accent_white_pressed</item>
+		<item name="icsAccentRipple">@color/ics_accent_white_ripple</item>
+	</style>
+
+</resources>
