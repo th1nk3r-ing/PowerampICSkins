@@ -10,6 +10,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/app_icon"
+        android:roundIcon="@mipmap/app_icon_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material">
@@ -20,7 +21,8 @@
 
         <activity
             android:name=".SkinInfoActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

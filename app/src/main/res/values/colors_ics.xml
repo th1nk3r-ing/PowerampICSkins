@@ -2,30 +2,30 @@
 <resources>
 	<color name="ics_accent_blue">#FF33B5E5</color>
 	<color name="ics_accent_blue_pressed">#FF66C7F0</color>
-	<color name="ics_accent_blue_ripple">#4033B5E5</color>
+	<color name="ics_accent_blue_ripple">#4D33B5E5</color>
 
 	<color name="ics_accent_purple">#FFAA66CC</color>
 	<color name="ics_accent_purple_pressed">#FFC08AD8</color>
-	<color name="ics_accent_purple_ripple">#40AA66CC</color>
+	<color name="ics_accent_purple_ripple">#4DAA66CC</color>
 
 	<color name="ics_accent_green">#FF99CC00</color>
 	<color name="ics_accent_green_pressed">#FFB2DC33</color>
-	<color name="ics_accent_green_ripple">#4099CC00</color>
+	<color name="ics_accent_green_ripple">#4D99CC00</color>
 
 	<color name="ics_accent_orange">#FFFFBB33</color>
 	<color name="ics_accent_orange_pressed">#FFFFCC66</color>
-	<color name="ics_accent_orange_ripple">#40FFBB33</color>
+	<color name="ics_accent_orange_ripple">#4DFFBB33</color>
 
 	<color name="ics_accent_white">#FFFFFFFF</color>
 	<color name="ics_accent_white_pressed">#FFFFFFFF</color>
-	<color name="ics_accent_white_ripple">#40FFFFFF</color>
+	<color name="ics_accent_white_ripple">#4DFFFFFF</color>
 
 	<color name="ics_black">#FF000000</color>
 	<color name="ics_surface">#FF0F0F0F</color>
 	<color name="ics_surface_light">#FF111111</color>
 	<color name="ics_surface_checked">#FF222222</color>
-	<color name="ics_stroke">#FF444444</color>
-	<color name="ics_separator">#FF2A2A2A</color>
+	<color name="ics_stroke">#FF333333</color>
+	<color name="ics_separator">#FF333333</color>
 	<color name="ics_text_primary">#FFFFFFFF</color>
 	<color name="ics_text_secondary">#FF999999</color>
 	<color name="ics_text_tertiary">#FF777777</color>

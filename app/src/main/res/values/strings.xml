@@ -3,9 +3,16 @@
 	<string name="app_name">ICS Skins for Poweramp</string>
 	<string name="skin_author">thinker</string>
 	<string name="skin_description">ICS dark skin for Poweramp</string>
+	<string name="skin_description_blue">Dark ICS skin with Holo blue accent</string>
+	<string name="skin_description_purple">Dark ICS skin with Holo purple accent</string>
+	<string name="skin_description_green">Dark ICS skin with Holo green accent</string>
+	<string name="skin_description_orange">Dark ICS skin with Holo orange accent</string>
+	<string name="skin_description_white">Dark ICS skin with white accent</string>
 	<string name="skin_ics_blue">ICS Blue</string>
 	<string name="skin_ics_purple">ICS Purple</string>
 	<string name="skin_ics_green">ICS Green</string>
 	<string name="skin_ics_orange">ICS Orange</string>
 	<string name="skin_ics_white">ICS White</string>
+	<string name="skin_more_buttons">Pro Buttons</string>
+	<string name="skin_summary_more_buttons">Show prev/next category and ±10s buttons</string>
 </resources>

@@ -22,7 +22,6 @@ android {
     androidResources {
         def paResources = rootProject.file('reference/Poweramp-build-1039-resources.zip')
         def params = [
-                '--emit-ids', "${projectDir}/stable-ids.txt",
                 '--package-id', '0x80',
                 '-I', paResources.absolutePath
         ]
@@ -30,5 +29,33 @@ android {
             params += ['--stable-ids', "${projectDir}/stable-ids.txt"]
         }
         additionalParameters = params
+    }
+}
+
+// AGP 8.13 将 aapt2 --emit-ids 固定输出到 build/intermediates，任务结束后同步回仓库。
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def capitalizedName = variant.name.substring(0, 1).toUpperCase() + variant.name.substring(1)
+        def processResourcesTaskName = "process${capitalizedName}Resources"
+        def generatedStableIds = project.layout.buildDirectory.file(
+                "intermediates/stable_resource_ids_file/${variant.name}/${processResourcesTaskName}/stableIds.txt")
+        def repoStableIds = project.file("${projectDir}/stable-ids.txt")
+
+        def syncStableIds = tasks.register("sync${capitalizedName}StableIds") {
+            inputs.file(generatedStableIds)
+            outputs.file(repoStableIds)
+            doLast {
+                def source = generatedStableIds.get().asFile
+                if (!source.exists()) {
+                    throw new GradleException("Stable IDs file not found: ${source}")
+                }
+                repoStableIds.parentFile.mkdirs()
+                repoStableIds.text = source.readLines().sort().join('\n') + '\n'
+            }
+        }
+
+        tasks.matching { it.name == processResourcesTaskName }.configureEach {
+            finalizedBy(syncStableIds)
+        }
     }
 }

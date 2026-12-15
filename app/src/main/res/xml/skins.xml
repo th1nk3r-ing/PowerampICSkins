@@ -3,36 +3,46 @@
 	<skin
 		name="@string/skin_ics_blue"
 		author="@string/skin_author"
-		description="@string/skin_description"
+		description="@string/skin_description_blue"
 		style="@style/ICS_Blue"
 		allowNewPadding="true"
-	/>
+	>
+		<option key="more_buttons" name="@string/skin_more_buttons" summary="@string/skin_summary_more_buttons" overlapAttr="@com.maxmpz.audioplayer:attr/overlap_more_buttons" checkedByDefault="true" />
+	</skin>
 	<skin
 		name="@string/skin_ics_purple"
 		author="@string/skin_author"
-		description="@string/skin_description"
+		description="@string/skin_description_purple"
 		style="@style/ICS_Purple"
 		allowNewPadding="true"
-	/>
+	>
+		<option key="more_buttons" name="@string/skin_more_buttons" summary="@string/skin_summary_more_buttons" overlapAttr="@com.maxmpz.audioplayer:attr/overlap_more_buttons" checkedByDefault="true" />
+	</skin>
 	<skin
 		name="@string/skin_ics_green"
 		author="@string/skin_author"
-		description="@string/skin_description"
+		description="@string/skin_description_green"
 		style="@style/ICS_Green"
 		allowNewPadding="true"
-	/>
+	>
+		<option key="more_buttons" name="@string/skin_more_buttons" summary="@string/skin_summary_more_buttons" overlapAttr="@com.maxmpz.audioplayer:attr/overlap_more_buttons" checkedByDefault="true" />
+	</skin>
 	<skin
 		name="@string/skin_ics_orange"
 		author="@string/skin_author"
-		description="@string/skin_description"
+		description="@string/skin_description_orange"
 		style="@style/ICS_Orange"
 		allowNewPadding="true"
-	/>
+	>
+		<option key="more_buttons" name="@string/skin_more_buttons" summary="@string/skin_summary_more_buttons" overlapAttr="@com.maxmpz.audioplayer:attr/overlap_more_buttons" checkedByDefault="true" />
+	</skin>
 	<skin
 		name="@string/skin_ics_white"
 		author="@string/skin_author"
-		description="@string/skin_description"
+		description="@string/skin_description_white"
 		style="@style/ICS_White"
 		allowNewPadding="true"
-	/>
+	>
+		<option key="more_buttons" name="@string/skin_more_buttons" summary="@string/skin_summary_more_buttons" overlapAttr="@com.maxmpz.audioplayer:attr/overlap_more_buttons" checkedByDefault="true" />
+	</skin>
 </skins>
