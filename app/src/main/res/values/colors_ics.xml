@@ -3,22 +3,32 @@
 	<color name="ics_accent_blue">#FF33B5E5</color>
 	<color name="ics_accent_blue_pressed">#FF66C7F0</color>
 	<color name="ics_accent_blue_ripple">#4D33B5E5</color>
+	<color name="ics_accent_blue_tone">#B333B5E5</color>
+	<color name="ics_accent_blue_selection">#1A33B5E5</color>
 
 	<color name="ics_accent_purple">#FFAA66CC</color>
 	<color name="ics_accent_purple_pressed">#FFC08AD8</color>
 	<color name="ics_accent_purple_ripple">#4DAA66CC</color>
+	<color name="ics_accent_purple_tone">#B3AA66CC</color>
+	<color name="ics_accent_purple_selection">#1AAA66CC</color>
 
 	<color name="ics_accent_green">#FF99CC00</color>
 	<color name="ics_accent_green_pressed">#FFB2DC33</color>
 	<color name="ics_accent_green_ripple">#4D99CC00</color>
+	<color name="ics_accent_green_tone">#B399CC00</color>
+	<color name="ics_accent_green_selection">#1A99CC00</color>
 
 	<color name="ics_accent_orange">#FFFFBB33</color>
 	<color name="ics_accent_orange_pressed">#FFFFCC66</color>
 	<color name="ics_accent_orange_ripple">#4DFFBB33</color>
+	<color name="ics_accent_orange_tone">#B3FFBB33</color>
+	<color name="ics_accent_orange_selection">#1AFFBB33</color>
 
 	<color name="ics_accent_white">#FFFFFFFF</color>
-	<color name="ics_accent_white_pressed">#FFFFFFFF</color>
+	<color name="ics_accent_white_pressed">#CCFFFFFF</color>
 	<color name="ics_accent_white_ripple">#4DFFFFFF</color>
+	<color name="ics_accent_white_tone">#B3FFFFFF</color>
+	<color name="ics_accent_white_selection">#1AFFFFFF</color>
 
 	<color name="ics_black">#FF000000</color>
 	<color name="ics_surface">#FF0F0F0F</color>
@@ -26,6 +36,11 @@
 	<color name="ics_surface_checked">#FF222222</color>
 	<color name="ics_stroke">#FF333333</color>
 	<color name="ics_separator">#FF333333</color>
+	<color name="ics_panel_dialog">#FF222222</color>
+	<color name="ics_panel_menu">#FF282828</color>
+	<color name="ics_toast_bg">#FF353535</color>
+	<color name="ics_separator_light">#33FFFFFF</color>
+	<color name="ics_ripple_white">#4DFFFFFF</color>
 	<color name="ics_text_primary">#FFFFFFFF</color>
 	<color name="ics_text_secondary">#FF999999</color>
 	<color name="ics_text_tertiary">#FF777777</color>

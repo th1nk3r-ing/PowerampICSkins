@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<style name="ICS_ItemTrackLine2" parent="com.maxmpz.audioplayer:style/ItemTrackLine2">
+		<item name="android:textColor">@color/ics_list_item_2</item>
+	</style>
+
+	<style name="ICS_ItemTrackLine2_scene_aa" parent="com.maxmpz.audioplayer:style/ItemTrackLine2_scene_aa">
+		<item name="android:textColor">@color/ics_text_secondary</item>
+	</style>
+
+	<style name="ICS_ItemTextLine2" parent="com.maxmpz.audioplayer:style/ItemTextLine2">
+		<item name="android:textColor">@color/ics_list_item_2</item>
+	</style>
+
+	<style name="ICS_ItemMiniplayerLine2" parent="com.maxmpz.audioplayer:style/ItemMiniplayerLine2">
+		<item name="android:textColor">@color/ics_text_secondary</item>
+	</style>
+
+	<style name="ICS_DialogTitle_Text" parent="com.maxmpz.audioplayer:style/DialogTitle_Text">
+		<item name="android:textColor">?attr/icsAccent</item>
+	</style>
+
+	<style name="ICS_TopToastTitle_Text" parent="com.maxmpz.audioplayer:style/TopToastTitle_Text">
+		<item name="android:textColor">?attr/icsAccent</item>
+	</style>
+
+	<style name="ICS_TopToastLine2_Text" parent="com.maxmpz.audioplayer:style/TopToastLine2_Text">
+		<item name="android:textColor">@color/ics_text_primary</item>
+	</style>
+
+	<style name="ICS_ItemEmptyListText" parent="com.maxmpz.audioplayer:style/ItemEmptyListText">
+		<item name="android:textColor">@color/ics_text_secondary</item>
+	</style>
+
+	<style name="ICS_DialogFrame" parent="com.maxmpz.audioplayer:style/CenteredDialogFrame">
+		<item name="android:background">@drawable/ics_dialog_bg</item>
+		<item name="com.maxmpz.audioplayer:dialogFrame_elevation">0dp</item>
+	</style>
+
+	<style name="ICS_DialogFrame_scene_dialog_in" parent="com.maxmpz.audioplayer:style/CenteredDialogFrame_scene_dialog_in"/>
+
+	<style name="ICS_TopSearchPanel" parent="com.maxmpz.audioplayer:style/TopSearchPanel">
+		<item name="android:background">@drawable/ics_searchbar_bg</item>
+	</style>
+
+	<style name="ICS_TopSearchTarget" parent="com.maxmpz.audioplayer:style/TopSearchTarget">
+		<item name="android:background">@drawable/ics_search_target_bg</item>
+	</style>
+
+	<style name="ICS_TopToastFrame" parent="com.maxmpz.audioplayer:style/TopToastFrame">
+		<item name="android:background">@drawable/ics_toast_bg</item>
+		<item name="com.maxmpz.audioplayer:toast_elevation">0dp</item>
+	</style>
+
+	<style name="ICS_TopUpperToastFrame" parent="com.maxmpz.audioplayer:style/TopUpperToastFrame">
+		<item name="android:background">@drawable/ics_upper_toast_bg</item>
+	</style>
+
+	<style name="ICS_TopListScrollerView" parent="com.maxmpz.audioplayer:style/TopListScrollerViewBase">
+		<item name="android:thumb">@drawable/ics_fast_scroller_thumb</item>
+		<item name="android:track">@drawable/ics_fast_scroller_track</item>
+		<item name="com.maxmpz.audioplayer:azBackground">@drawable/ics_az_bg</item>
+	</style>
+
+	<style name="ICS_TopListIndexerPopupView" parent="com.maxmpz.audioplayer:style/TopListIndexerPopupView">
+		<item name="android:background">@drawable/ics_scroll_popup_bg</item>
+	</style>
+
+</resources>
